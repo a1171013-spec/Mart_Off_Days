@@ -222,23 +222,28 @@ function featuredStores() {
 }
 
 function renderFeaturedCards() {
-  storeList.innerHTML = featuredStores().map(store => `
-    <button class="store-card" type="button" data-brand="${store.brand}" data-open-store="${store.id}" aria-label="${escapeHtml(store.name)} 오늘 영업 여부, 다음 휴무일과 전단 보기">
-      <span class="card-topline">
-        <span class="brand-mark ${store.brand}">${store.brand === 'emart' ? 'emart' : 'LOTTE MART'}</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </span>
-      <span class="store-copy">
-        ${isStoreHolidayToday(store) ? '<small class="store-label is-holiday">휴무일</small>' : ''}
-        <strong class="store-name">${escapeHtml(store.name)}</strong>
-        <small class="store-location">${escapeHtml(store.location)}</small>
-      </span>
-      <span class="holiday-block">
-        <span class="holiday-label">8월 휴무일</span>
-        <strong>${holidayNumbers(store)}</strong>
-        <small>공식 홈페이지 기준</small>
-      </span>
-    </button>`).join('');
+  storeList.innerHTML = featuredStores().map(store => {
+    const brandName = store.brand === 'emart' ? '이마트' : '롯데마트';
+    const branchName = store.name.replace(new RegExp(`^${brandName}\\s*`), '');
+
+    return `
+      <button class="store-card" type="button" data-brand="${store.brand}" data-open-store="${store.id}" aria-label="${escapeHtml(store.name)} 오늘 영업 여부, 다음 휴무일과 전단 보기">
+        <span class="card-topline">
+          <span class="brand-mark ${store.brand}">${store.brand === 'emart' ? 'emart' : 'LOTTE MART'}</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </span>
+        <span class="store-copy">
+          ${isStoreHolidayToday(store) ? '<small class="store-label is-holiday">휴무일</small>' : ''}
+          <strong class="store-name"><span class="store-name-brand">${brandName}</span> <span class="store-name-branch">${escapeHtml(branchName)}</span></strong>
+          <small class="store-location">${escapeHtml(store.location)}</small>
+        </span>
+        <span class="holiday-block">
+          <span class="holiday-label">8월 휴무일</span>
+          <strong>${holidayNumbers(store)}</strong>
+          <small>공식 홈페이지 기준</small>
+        </span>
+      </button>`;
+  }).join('');
 }
 
 function renderBranchRows(stores, emptyMessage) {
