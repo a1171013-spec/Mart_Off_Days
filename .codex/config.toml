@@ -1,0 +1,8 @@
+# 이 프로젝트에서 서브에이전트 기능을 명시적으로 활성화합니다.
+[features]
+multi_agent = true
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 4
+interrupt_message = true

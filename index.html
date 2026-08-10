@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>마트 쉬는 날</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="home-view view is-active" id="home-view" aria-labelledby="home-title">
+      <div class="home-content">
+        <header class="home-header">
+          <p class="eyebrow"><span class="status-dot"></span> 2026년 8월 휴무일</p>
+          <h1 id="home-title" class="depth-text" data-current-date aria-label="현재 날짜">
+            <span class="depth-text__stage" data-depth-stage aria-hidden="true"></span>
+          </h1>
+          <p class="intro" id="home-message" aria-live="polite"></p>
+        </header>
+
+        <section class="stores-section" aria-labelledby="stores-title">
+          <h2 id="stores-title" class="visually-hidden">자주 가는 마트</h2>
+          <div class="store-list" id="store-list"></div>
+        </section>
+
+        <section class="branch-tools" aria-labelledby="search-title">
+          <div class="tool-panel search-panel">
+            <div class="tool-heading">
+              <div>
+                <p class="tool-kicker">전국 매장</p>
+                <h2 id="search-title">지점 검색</h2>
+              </div>
+              <span class="data-month">2026. 08</span>
+            </div>
+            <label class="search-box" for="store-search">
+              <span aria-hidden="true">⌕</span>
+              <input id="store-search" type="search" placeholder="지점명 또는 지역을 입력하세요" autocomplete="off">
+            </label>
+            <p class="source-copy">휴무일 출처: <a href="https://store.emart.com/branch/list.do" target="_blank" rel="noopener">이마트</a> · <a href="https://company.lottemart.com/shop/shop_search_type.asp" target="_blank" rel="noopener">롯데마트</a> 공식 홈페이지</p>
+
+            <div class="result-heading">
+              <h3>검색 결과</h3>
+              <span id="search-count"></span>
+            </div>
+            <div class="branch-list search-results" id="search-results" aria-live="polite">
+              <p class="empty-state">지점명이나 지역을 검색해 주세요.</p>
+            </div>
+            <p class="favorite-status" id="favorite-status" aria-live="polite"></p>
+          </div>
+
+          <section class="tool-panel" aria-labelledby="recent-title" hidden>
+            <div class="tool-heading compact">
+              <div>
+                <p class="tool-kicker">최근 기록</p>
+                <h2 id="recent-title">최근 본 지점</h2>
+              </div>
+              <span>최대 2곳</span>
+            </div>
+            <div class="branch-list" id="recent-list"></div>
+          </section>
+
+          <section class="tool-panel" aria-labelledby="favorite-title" hidden>
+            <div class="tool-heading compact">
+              <div>
+                <p class="tool-kicker">저장한 매장</p>
+                <h2 id="favorite-title">즐겨찾기</h2>
+              </div>
+              <span id="favorite-count">0 / 3</span>
+            </div>
+            <div class="branch-list" id="favorite-list"></div>
+          </section>
+        </section>
+
+        <p class="notice">휴무일은 지자체 고시와 매장 사정에 따라 변경될 수 있어요.</p>
+      </div>
+    </section>
+
+    <section class="detail-view view" id="detail-view" aria-live="polite" aria-labelledby="detail-title">
+      <header class="detail-header">
+        <button class="back-button" id="back-button" type="button" aria-label="마트 목록으로 돌아가기">
+          <span aria-hidden="true">←</span>
+        </button>
+        <p class="eyebrow">영업 정보 · 전단</p>
+      </header>
+
+      <section class="store-summary" id="store-summary"></section>
+      <section class="flyer-section" id="flyer-panel" aria-labelledby="flyer-title"></section>
+      <section class="calendar-section" aria-labelledby="calendar-title">
+        <div class="month-row">
+          <h2 id="calendar-title">2026년 8월</h2>
+          <span class="month-tag">이번 달</span>
+        </div>
+        <div class="weekdays" aria-hidden="true">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div class="calendar" id="calendar" aria-label="2026년 8월 달력"></div>
+      </section>
+      <div class="detail-note">
+        <span class="info-icon">i</span>
+        <p>매장 사정에 따라 휴무일이 달라질 수 있으니 방문 전 한 번 더 확인해 주세요.</p>
+      </div>
+    </section>
+  </main>
+  <script src="assets/data/stores-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
